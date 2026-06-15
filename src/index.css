@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #27140f;
+  background: #5b1f15;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 211, 93, 0.35), transparent 28%),
+    radial-gradient(circle at 80% 0%, rgba(239, 68, 68, 0.28), transparent 32%),
+    linear-gradient(135deg, #6f2416, #f97316 48%, #f7c948);
+  font-family: Nunito, Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes chest-open {
+  0% {
+    transform: scale(0.92) rotate(-2deg);
+  }
+  45% {
+    transform: scale(1.08) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes card-reveal {
+  0% {
+    transform: translateY(28px) scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes badge-pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes complete-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(250, 204, 21, 0);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(250, 204, 21, 0.85);
+  }
+}
+
+@keyframes reward-pop {
+  0% {
+    transform: scale(0.84);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-float {
+  animation: float 3.2s ease-in-out infinite;
+}
+
+.animate-chest-open {
+  animation: chest-open 900ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.animate-card-reveal {
+  animation: card-reveal 420ms ease-out both;
+}
+
+.animate-badge-pop {
+  animation: badge-pop 900ms ease-in-out infinite;
+}
+
+.animate-complete-glow {
+  animation: complete-glow 1.6s ease-in-out infinite;
+}
+
+.animate-reward-pop {
+  animation: reward-pop 480ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.celebration-confetti {
+  background-image:
+    radial-gradient(circle, #fff 0 3px, transparent 4px),
+    radial-gradient(circle, #facc15 0 4px, transparent 5px),
+    radial-gradient(circle, #22c55e 0 3px, transparent 4px),
+    radial-gradient(circle, #ef4444 0 4px, transparent 5px);
+  background-position:
+    12% 18%,
+    70% 12%,
+    32% 76%,
+    88% 64%;
+  background-size:
+    120px 160px,
+    150px 150px,
+    180px 120px,
+    140px 180px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
